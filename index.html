@@ -4701,6 +4701,77 @@ function _alternarBloqueioLinksUpload(bloquear) {
   });
 }
 
+function buscarRomaneioRetroativoDispatch() {
+  const inputEl = document.getElementById('inputBuscaRetroativaDispatch');
+  const btnEl = document.getElementById('btnBuscarRetroativoDispatch');
+  const romaneioBusca = (inputEl?.value || '').trim();
+
+  if (!romaneioBusca) {
+    alert("Digite o número do romaneio para realizar a busca retroativa.");
+    if (inputEl) inputEl.focus();
+    return;
+  }
+
+  // Verifica se o romaneio já está carregado na lista atual em memória
+  const listaAtual = window._dadosDispatchReport || [];
+  const jaNaLista = listaAtual.find(r => r.romaneio.toUpperCase() === romaneioBusca.toUpperCase());
+  if (jaNaLista) {
+    renderizarTabelaDispatchReport([jaNaLista], romaneioBusca);
+    return;
+  }
+
+  const { uf } = window._contextoDispatchReport || {};
+  const textoOrigBtn = btnEl ? btnEl.innerText : 'Buscar Histórico';
+
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.style.opacity = '0.7';
+    btnEl.innerText = 'Buscando...';
+  }
+  if (inputEl) inputEl.disabled = true;
+
+  fetch(WEB_APP_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      action: 'buscarDispatchRetroativoOL',
+      romaneio: romaneioBusca,
+      uf: uf || ''
+    })
+  })
+  .then(r => r.json())
+  .then(res => {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.style.opacity = '1';
+      btnEl.innerText = textoOrigBtn;
+    }
+    if (inputEl) inputEl.disabled = false;
+
+    if (res && res.status === 'OK') {
+      if (res.registro) {
+        // Integra o registro retroativo no topo da lista em memória e renderiza com o botão TOKEN ativo!
+        window._dadosDispatchReport = [res.registro, ...listaAtual];
+        renderizarTabelaDispatchReport([res.registro], romaneioBusca);
+      } else {
+        alert(`Romaneio "${romaneioBusca}" não encontrado na base histórica (DISPATCH MASTER) para a regional ${uf || ''}.`);
+      }
+    } else {
+      alert("Erro na busca retroativa: " + (res?.mensagem || "Falha no servidor."));
+    }
+  })
+  .catch(err => {
+    console.error("Erro na busca retroativa:", err);
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.style.opacity = '1';
+      btnEl.innerText = textoOrigBtn;
+    }
+    if (inputEl) inputEl.disabled = false;
+    alert("Erro de comunicação com o servidor na busca retroativa.");
+  });
+}
+
 		
 </script>
 
