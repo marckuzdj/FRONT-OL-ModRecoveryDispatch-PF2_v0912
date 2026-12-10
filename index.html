@@ -4399,11 +4399,12 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
 
   const colgroupHtml = `
     <colgroup>
-      <col style="width: 24%;">
+      <col style="width: 18%;">
+      <col style="width: 13%;">
+      <col style="width: 19%;">
       <col style="width: 16%;">
-      <col style="width: 22%;">
-      <col style="width: 19%;">
-      <col style="width: 19%;">
+      <col style="width: 16%;">
+      <col style="width: 18%;">
     </colgroup>
   `;
 
@@ -4419,6 +4420,7 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
             <th style="padding: 10px 8px;">TRANSP</th>
             <th style="padding: 10px 8px;">DT_OPERADOR</th>
             <th style="padding: 10px 8px;">DISPATCH</th>
+            <th style="padding: 10px 8px; text-align: center;">TOKEN</th>
           </tr>
         </thead>
       </table>
@@ -4436,6 +4438,36 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
       ? `<span style="background: #d4edda; color: #155724; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 12px;">${item.dispatch}</span>`
       : `<span style="background: #fff3cd; color: #856404; padding: 2px 6px; border-radius: 4px; font-size: 12px;">Pendente</span>`;
 
+    // Renderiza botão da Coluna TOKEN conforme os 3 cenários (e estado pós-liberação)
+    let botaoTokenHtml = "";
+    const statusTk = item.statusToken || (item.dispatch && item.destinoColR ? "OK" : (item.dispatch ? "PENDENTE_LIBERACAO" : "AGUARDANDO_DISPATCH"));
+
+    if (statusTk === "OK") {
+      // Cenário 1: Col F preenchida e Col R preenchida -> Verde travado "OK"
+      botaoTokenHtml = `
+        <button type="button" disabled style="background: #28a745; color: #fff; border: none; border-radius: 5px; padding: 6px 10px; font-size: 11px; font-weight: bold; cursor: not-allowed; opacity: 0.9; width: 100%; margin: 0;">
+          OK
+        </button>`;
+    } else if (statusTk === "LIBERADO") {
+      // Pós-clique no Cenário 2 -> Verde travado "Liberado"
+      botaoTokenHtml = `
+        <button type="button" disabled style="background: #28a745; color: #fff; border: none; border-radius: 5px; padding: 6px 10px; font-size: 11px; font-weight: bold; cursor: not-allowed; opacity: 0.95; width: 100%; margin: 0;">
+          Liberado
+        </button>`;
+    } else if (statusTk === "PENDENTE_LIBERACAO") {
+      // Cenário 2: Col F preenchida e Col R vazia -> Vermelho ativo "Liberar Token"
+      botaoTokenHtml = `
+        <button type="button" id="btnTokenDisp_${item.romaneio}" onclick="liberarTokenDispatchOL('${item.romaneio}', this)" style="background: #dc3545; color: #fff; border: none; border-radius: 5px; padding: 6px 10px; font-size: 11px; font-weight: bold; cursor: pointer; width: 100%; margin: 0; transition: background 0.2s;">
+          Liberar Token
+        </button>`;
+    } else {
+      // Cenário 3: Col F vazia e Col R vazia -> Laranja travado "Aguardando Dispatch"
+      botaoTokenHtml = `
+        <button type="button" disabled style="background: #fd7e14; color: #fff; border: none; border-radius: 5px; padding: 6px 8px; font-size: 11px; font-weight: bold; cursor: not-allowed; opacity: 0.9; width: 100%; margin: 0; white-space: normal; line-height: 1.2;">
+          Aguardando Dispatch
+        </button>`;
+    }
+
     htmlTabela += `
       <tr style="background: ${bgLinha}; border-bottom: 1px solid #eee;">
         <td style="padding: 8px; font-weight: bold; color: #333; word-break: break-word;">${item.romaneio}</td>
@@ -4443,6 +4475,7 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
         <td style="padding: 8px; word-break: break-word;">${item.transp}</td>
         <td style="padding: 8px; white-space: nowrap; font-size: 12px;">${item.dtOperador}</td>
         <td style="padding: 8px; white-space: nowrap; font-size: 12px;">${badgeDispatch}</td>
+        <td style="padding: 8px; text-align: center;">${botaoTokenHtml}</td>
       </tr>
     `;
   });
@@ -4455,6 +4488,67 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
   `;
   corpoEl.innerHTML = htmlTabela;
 }
+
+function liberarTokenDispatchOL(romaneio, btnEl) {
+  if (!romaneio || !btnEl) return;
+
+  const { uf } = window._contextoDispatchReport || {};
+  const registroAlvo = (window._dadosDispatchReport || []).find(r => r.romaneio === romaneio);
+  const dtDispatchLocal = registroAlvo ? registroAlvo.dispatch : "";
+
+  btnEl.disabled = true;
+  btnEl.style.cursor = 'not-allowed';
+  btnEl.style.opacity = '0.75';
+  btnEl.innerText = 'Liberando...';
+
+  fetch(WEB_APP_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      action: 'liberarTokenDispatchOL',
+      romaneio: romaneio,
+      uf: uf || '',
+      dtDispatch: dtDispatchLocal
+    })
+  })
+  .then(r => r.json())
+  .then(res => {
+    if (res && res.status === 'OK') {
+      // Atualiza visual do botão: trava, muda para Verde e texto "Liberado"
+      btnEl.disabled = true;
+      btnEl.style.background = '#28a745';
+      btnEl.style.opacity = '0.95';
+      btnEl.style.cursor = 'not-allowed';
+      btnEl.innerText = 'Liberado';
+      btnEl.onclick = null;
+
+      // Atualiza o array em memória para manter o estado "Liberado" mesmo se o usuário filtrar/pesquisar
+      if (registroAlvo) {
+        registroAlvo.destinoColR = res.dtDispatch || dtDispatchLocal;
+        registroAlvo.statusToken = 'LIBERADO';
+      }
+
+      if (typeof dispararLogOL === 'function') {
+        dispararLogOL('LIBERAR_TOKEN_DISPATCH', `Token liberado manualmente no Dispatch Report para o romaneio ${romaneio}.`);
+      }
+    } else {
+      btnEl.disabled = false;
+      btnEl.style.cursor = 'pointer';
+      btnEl.style.opacity = '1';
+      btnEl.innerText = 'Liberar Token';
+      alert("Não foi possível liberar o token: " + (res?.mensagem || "Falha no servidor."));
+    }
+  })
+  .catch(err => {
+    console.error("Erro ao liberar token:", err);
+    btnEl.disabled = false;
+    btnEl.style.cursor = 'pointer';
+    btnEl.style.opacity = '1';
+    btnEl.innerText = 'Liberar Token';
+    alert("Erro de comunicação com o servidor ao tentar liberar o token.");
+  });
+}
+
 
 function fecharModalDispatchReport() {
   const modal = document.getElementById('modalDispatchReport');
