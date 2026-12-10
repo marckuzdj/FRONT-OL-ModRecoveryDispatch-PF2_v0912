@@ -4299,6 +4299,7 @@ function abrirModalDispatchReport() {
 
   if (inputBusca) inputBusca.value = "";
   if (barraBusca) barraBusca.style.display = "none";
+  if (typeof alternarPainelRetroativoDispatch === 'function') alternarPainelRetroativoDispatch(false); // 👈 COLE AQUI
 
   if (modal) {
     modal.classList.remove('hidden');
@@ -4700,6 +4701,26 @@ function _alternarBloqueioLinksUpload(bloquear) {
     }
   });
 }
+
+function alternarPainelRetroativoDispatch(exibir) {
+  const linkGatilho = document.getElementById('lnkMostrarBuscaRetroativaDispatch');
+  const painel = document.getElementById('painelBuscaRetroativaDispatch');
+  const inputEl = document.getElementById('inputBuscaRetroativaDispatch');
+
+  if (exibir) {
+    if (linkGatilho) linkGatilho.style.display = 'none';
+    if (painel) painel.style.display = 'flex';
+    if (inputEl) {
+      inputEl.value = '';
+      inputEl.focus();
+    }
+  } else {
+    if (painel) painel.style.display = 'none';
+    if (linkGatilho) linkGatilho.style.display = 'inline';
+    if (inputEl) inputEl.value = '';
+  }
+}
+
 
 function buscarRomaneioRetroativoDispatch() {
   const inputEl = document.getElementById('inputBuscaRetroativaDispatch');
@@ -5378,14 +5399,24 @@ function buscarRomaneioRetroativoDispatch() {
       <input type="text" id="inputBuscaDispatchReport" oninput="filtrarTabelaDispatchReport()" placeholder="🔍 Buscar por Romaneio ou Transportadora..." style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; box-sizing: border-box; outline: none;">
     </div>
 
-	<!-- Busca Retroativa na ID_PLANILHA_DISPATCH_MASTER (700k+ linhas via TextFinder) -->
-	<div style="display: flex; gap: 8px; align-items: center; margin-bottom: 10px; background: #f8f0fc; padding: 8px 10px; border-radius: 6px; border: 1px dashed #8A05BE;">
+	<!-- Gatilho discreto para expandir a Busca Retroativa -->
+	<div style="margin-bottom: 10px; text-align: right;">
+	  <a href="javascript:void(0);" id="lnkMostrarBuscaRetroativaDispatch" onclick="alternarPainelRetroativoDispatch(true)" style="font-size: 12px; color: #8A05BE; font-weight: bold; text-decoration: underline; cursor: pointer;">
+	    🔎 Não encontrei o romaneio...
+	  </a>
+	</div>
+	
+	<!-- Busca Retroativa na ID_PLANILHA_DISPATCH_MASTER (oculta até o clique no link acima) -->
+	<div id="painelBuscaRetroativaDispatch" style="display: none; gap: 8px; align-items: center; margin-bottom: 10px; background: #f8f0fc; padding: 8px 10px; border-radius: 6px; border: 1px dashed #8A05BE;">
 	  <label for="inputBuscaRetroativaDispatch" style="font-size: 12px; font-weight: bold; color: #4a0466; white-space: nowrap;">
 	    🔎 Romaneio/Data Retroativa:
 	  </label>
 	  <input type="text" id="inputBuscaRetroativaDispatch" placeholder="Digite o nº exato do romaneio antigo..." onkeydown="if(event.key==='Enter') buscarRomaneioRetroativoDispatch()" style="flex: 1; padding: 7px 10px; border: 1px solid #8A05BE; border-radius: 5px; font-size: 13px; margin: 0;" />
 	  <button type="button" id="btnBuscarRetroativoDispatch" onclick="buscarRomaneioRetroativoDispatch()" style="background: #8A05BE; color: #fff; border: none; border-radius: 5px; padding: 7px 14px; font-size: 12px; font-weight: bold; cursor: pointer; width: auto; margin: 0; white-space: nowrap;">
 	    Buscar Histórico
+	  </button>
+	  <button type="button" onclick="alternarPainelRetroativoDispatch(false)" title="Recolher busca retroativa" style="background: transparent; border: none; color: #8A05BE; font-size: 16px; font-weight: bold; cursor: pointer; padding: 0 4px; width: auto; margin: 0;">
+	    &times;
 	  </button>
 	</div>
 
