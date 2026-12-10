@@ -4778,7 +4778,7 @@ function buscarRomaneioRetroativoDispatch() {
         renderizarTabelaDispatchReport([res.registro], romaneioBusca);
       } else {
        // alert(`Romaneio "${romaneioBusca}" não encontrado na base histórica (DISPATCH MASTER) para a regional ${uf || ''}.`);
-	  alert(`Romaneio "${romaneioBusca}" não encontrado na base histórica (DISPATCH BD) para o operador ${operador || ''} na regional ${uf || ''}.`);
+	  alert(`Romaneio "${romaneioBusca}" não encontrado na base histórica (DISPATCH BD) para o operador ${operador || ''} na regional ${uf || ''}. Certifique-se de que o Romaneio tenha sido enviado via CSV previamente`);
       }
     } else {
       alert("Erro na busca retroativa: " + (res?.mensagem || "Falha no servidor."));
