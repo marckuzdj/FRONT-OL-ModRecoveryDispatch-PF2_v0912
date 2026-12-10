@@ -4493,7 +4493,7 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
 function liberarTokenDispatchOL(romaneio, btnEl) {
   if (!romaneio || !btnEl) return;
 
-  const { uf } = window._contextoDispatchReport || {};
+  const { uf, operador } = window._contextoDispatchReport || {}; // 👈 ADICIONADO operador
   const registroAlvo = (window._dadosDispatchReport || []).find(r => r.romaneio === romaneio);
   const dtDispatchLocal = registroAlvo ? registroAlvo.dispatch : "";
 
@@ -4509,6 +4509,7 @@ function liberarTokenDispatchOL(romaneio, btnEl) {
       action: 'liberarTokenDispatchOL',
       romaneio: romaneio,
       uf: uf || '',
+      operador: operador || '', // 👈 ADICIONADO operador NO PAYLOAD
       dtDispatch: dtDispatchLocal
     })
   })
