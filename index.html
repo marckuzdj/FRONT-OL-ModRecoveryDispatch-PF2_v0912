@@ -4741,7 +4741,7 @@ function buscarRomaneioRetroativoDispatch() {
     return;
   }
 
-  const { uf } = window._contextoDispatchReport || {};
+  const { uf, operador } = window._contextoDispatchReport || {};
   const textoOrigBtn = btnEl ? btnEl.innerText : 'Buscar Histórico';
 
   if (btnEl) {
@@ -4757,7 +4757,8 @@ function buscarRomaneioRetroativoDispatch() {
     body: JSON.stringify({
       action: 'buscarDispatchRetroativoOL',
       romaneio: romaneioBusca,
-      uf: uf || ''
+      uf: uf || '',
+      operador: operador || ''
     })
   })
   .then(r => r.json())
@@ -4775,7 +4776,8 @@ function buscarRomaneioRetroativoDispatch() {
         window._dadosDispatchReport = [res.registro, ...listaAtual];
         renderizarTabelaDispatchReport([res.registro], romaneioBusca);
       } else {
-        alert(`Romaneio "${romaneioBusca}" não encontrado na base histórica (DISPATCH MASTER) para a regional ${uf || ''}.`);
+       // alert(`Romaneio "${romaneioBusca}" não encontrado na base histórica (DISPATCH MASTER) para a regional ${uf || ''}.`);
+		alert(`Romaneio "${romaneioBusca}" não encontrado na base histórica (DISPATCH BD) para o operador ${operador || ''} na regional ${uf || ''}.`);`)
       }
     } else {
       alert("Erro na busca retroativa: " + (res?.mensagem || "Falha no servidor."));
