@@ -592,8 +592,7 @@
 
     <script>
 	
-		
- // window.console.log = function() {};
+   // window.console.log = function() {};
         
 	//  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxeW2tRPFpnompPApN4XxeY2DWnZLoIzmzenf8zEdOXctNgtrw-l71ZLGn6QpTOTZkc/exec";
 	//  const WEB_APP_URL = "https://google.com";
@@ -617,8 +616,8 @@
 		    //"PA": "https://script.google.com/macros/s/AKfycbzHmDMWtNPJxwvHzQCCbKvRLkDSWPngGPZPwlqu-uy1w-c-8UUFInF6d2OTk1t5R1Qcwg/exec",
 		    //"PB": "https://script.google.com/macros/s/AKfycbyZFYNgerl2Sxv9wPdfjdk4rS11zppSpJL9a6f5nMLaBFl0m0kol9BxF4qk2dqms2M/exec",
 		    //"PE": "https://script.google.com/macros/s/AKfycbyTKX7dTx8MvU4Qh6javYDxUfipriEBM-qThacTQDNV7QL-6CsIC2FOaqHA80KOcYg/exec",
-	  	  //"PR": "https://script.google.com/macros/s/AKfycbz_VNwjmQ9hv3LkL5WHl2luVWZkrquNKPnPCXCyTXo4bYG8oSCTIqEtnCIIKt9fQtovrA/exec",
-      	//"PI": "https://script.google.com/macros/s/AKfycbzMaVKObwQad8-nDvOwMk-Loas9cnhG_hCilGc2i-l_EAG3NurAzIxAaNkInA7ZmIoh4A/exec",
+	  	    //"PR": "https://script.google.com/macros/s/AKfycbz_VNwjmQ9hv3LkL5WHl2luVWZkrquNKPnPCXCyTXo4bYG8oSCTIqEtnCIIKt9fQtovrA/exec",
+         	//"PI": "https://script.google.com/macros/s/AKfycbzMaVKObwQad8-nDvOwMk-Loas9cnhG_hCilGc2i-l_EAG3NurAzIxAaNkInA7ZmIoh4A/exec",
 		    //"RJ": "https://script.google.com/macros/s/AKfycbwEvZj_QZdiFcoUJmd-1CNLTOJXe8vQ2eOmu85OhgXN_dES_s54sKHIPUFTtbvzVNclwg/exec",
 		    //"RN": "https://script.google.com/macros/s/AKfycbyMfrNqFfeq-Ys1HS8SLCSk-upQO4Qxkj5c0bkLG5twLyGeBOiZUOKkpa4eZZ3l0euq/exec",
 		    //"RS": "https://script.google.com/macros/s/AKfycbxHxI111jtkAxYeriRCmqfyoChC_D5nB68K9kbrKonv5FzIz5-0HZ3F85lkZhc7XFF0_Q/exec", // Perfil 1
@@ -626,7 +625,7 @@
 		    //"RO": "https://script.google.com/macros/s/AKfycbx5x0xJMqKNqEiekMAQzl7E3kFPEOhDzsjmQPJIzJ8u2C95-wphzx2eDj6SjlzOAhZMZw/exec",
 		    //"SC": "https://script.google.com/macros/s/AKfycbyImZzz4VRzXF-UT_LLf4c93CYoqs3ojNycYCXk4ORM0Dz3nDIVDASGZIfA4ni3dC8H/exec", 
 		    //"SE": "https://script.google.com/macros/s/AKfycbyaouZVAInvc7lRFyw-CJXmQQC0-3G8TrQ83lcm-VxhKSjPwiuJZRWU0QEMzLVuWgO1/exec", 
-        //"SP": "https://script.google.com/macros/s/AKfycbycGHAZN01Fb2i9KHs3s0YXo7qdB2FPqoBFWasWyzV9DKbhCWIOprsjTseRJ-4GkfZpOg/exec" // Perfil1
+            //"SP": "https://script.google.com/macros/s/AKfycbycGHAZN01Fb2i9KHs3s0YXo7qdB2FPqoBFWasWyzV9DKbhCWIOprsjTseRJ-4GkfZpOg/exec" // Perfil1
 		    "SP": "https://script.google.com/macros/s/AKfycbwXF4h6lnxsGRtMHiExWYoLK6Mh4iASrcxDRKfy_lMADaquXARtczKD-EwqA0R0UzY/exec" // Perfil 2
 	  // Adicione as demais UFs conforme criar as planilhas/scripts clonados...
 	};
@@ -4398,21 +4397,22 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
     return;
   }
 
+  // Proporção otimizada: mais espaço para DISPATCH/DT_OPERADOR e coluna TOKEN enxuta (15%)
   const colgroupHtml = `
     <colgroup>
-      <col style="width: 18%;">
-      <col style="width: 13%;">
+      <col style="width: 14%;">
+      <col style="width: 12%;">
+      <col style="width: 21%;">
       <col style="width: 19%;">
-      <col style="width: 16%;">
-      <col style="width: 16%;">
-      <col style="width: 18%;">
+      <col style="width: 19%;">
+      <col style="width: 15%;">
     </colgroup>
   `;
 
   let htmlTabela = `
-    <div style="border: 1px solid #e9ecef; border-radius: 6px; overflow: hidden;">
+    <div style="border: 1px solid #e9ecef; border-radius: 6px; overflow: hidden; position: relative; background: #fff;">
       <!-- CABEÇALHO 100% FIXO FORA DA ÁREA DE ROLAGEM -->
-      <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; text-align: left; background: #f1e6f7; color: #4a0466; border-bottom: 2px solid #8A05BE;">
+      <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; text-align: left; background: #f1e6f7; color: #4a0466; border-bottom: 2px solid #8A05BE; position: relative; z-index: 5;">
         ${colgroupHtml}
         <thead>
           <tr>
@@ -4426,8 +4426,8 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
         </thead>
       </table>
 
-      <!-- CORPO ROLÁVEL INDEPENDENTE -->
-      <div style="max-height: 50vh; overflow-y: auto; overflow-x: auto;">
+      <!-- CORPO ROLÁVEL INDEPENDENTE (Isolado com z-index: 1 para não vazar sobre o rodapé/cabeçalho) -->
+      <div style="max-height: 46vh; overflow-y: auto; overflow-x: auto; position: relative; z-index: 1; contain: paint;">
         <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; text-align: left;">
           ${colgroupHtml}
           <tbody>
@@ -4436,35 +4436,32 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
   lista.forEach((item, idx) => {
     const bgLinha = idx % 2 === 0 ? "#ffffff" : "#fafafa";
     const badgeDispatch = item.dispatch
-      ? `<span style="background: #d4edda; color: #155724; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 12px;">${item.dispatch}</span>`
-      : `<span style="background: #fff3cd; color: #856404; padding: 2px 6px; border-radius: 4px; font-size: 12px;">Pendente</span>`;
+      ? `<span style="background: #d4edda; color: #155724; padding: 3px 7px; border-radius: 4px; font-weight: bold; font-size: 11.5px; display: inline-block;">${item.dispatch}</span>`
+      : `<span style="background: #fff3cd; color: #856404; padding: 3px 7px; border-radius: 4px; font-size: 11.5px; display: inline-block;">Pendente</span>`;
 
-    // Renderiza botão da Coluna TOKEN conforme os 3 cenários (e estado pós-liberação)
+    // Botões compactos (max-width: 112px) com respiro lateral
+    const estiloBaseBtn = "border: none; border-radius: 5px; padding: 5px 8px; font-size: 11px; font-weight: bold; width: 100%; max-width: 112px; margin: 0 auto; display: inline-block; line-height: 1.2;";
     let botaoTokenHtml = "";
     const statusTk = item.statusToken || (item.dispatch && item.destinoColR ? "OK" : (item.dispatch ? "PENDENTE_LIBERACAO" : "AGUARDANDO_DISPATCH"));
 
     if (statusTk === "OK") {
-      // Cenário 1: Col F preenchida e Col R preenchida -> Verde travado "OK"
       botaoTokenHtml = `
-        <button type="button" disabled style="background: #28a745; color: #fff; border: none; border-radius: 5px; padding: 6px 10px; font-size: 11px; font-weight: bold; cursor: not-allowed; opacity: 0.9; width: 100%; margin: 0;">
+        <button type="button" disabled style="${estiloBaseBtn} background: #28a745; color: #fff; cursor: not-allowed; opacity: 0.9;">
           OK
         </button>`;
     } else if (statusTk === "LIBERADO") {
-      // Pós-clique no Cenário 2 -> Verde travado "Liberado"
       botaoTokenHtml = `
-        <button type="button" disabled style="background: #28a745; color: #fff; border: none; border-radius: 5px; padding: 6px 10px; font-size: 11px; font-weight: bold; cursor: not-allowed; opacity: 0.95; width: 100%; margin: 0;">
+        <button type="button" disabled style="${estiloBaseBtn} background: #28a745; color: #fff; cursor: not-allowed; opacity: 0.95;">
           Liberado
         </button>`;
     } else if (statusTk === "PENDENTE_LIBERACAO") {
-      // Cenário 2: Col F preenchida e Col R vazia -> Vermelho ativo "Liberar Token"
       botaoTokenHtml = `
-        <button type="button" id="btnTokenDisp_${item.romaneio}" onclick="liberarTokenDispatchOL('${item.romaneio}', this)" style="background: #dc3545; color: #fff; border: none; border-radius: 5px; padding: 6px 10px; font-size: 11px; font-weight: bold; cursor: pointer; width: 100%; margin: 0; transition: background 0.2s;">
+        <button type="button" id="btnTokenDisp_${item.romaneio}" onclick="liberarTokenDispatchOL('${item.romaneio}', this)" style="${estiloBaseBtn} background: #dc3545; color: #fff; cursor: pointer; transition: background 0.2s;">
           Liberar Token
         </button>`;
     } else {
-      // Cenário 3: Col F vazia e Col R vazia -> Laranja travado "Aguardando Dispatch"
       botaoTokenHtml = `
-        <button type="button" disabled style="background: #fd7e14; color: #fff; border: none; border-radius: 5px; padding: 6px 8px; font-size: 11px; font-weight: bold; cursor: not-allowed; opacity: 0.9; width: 100%; margin: 0; white-space: normal; line-height: 1.2;">
+        <button type="button" disabled style="${estiloBaseBtn} background: #fd7e14; color: #fff; cursor: not-allowed; opacity: 0.9; white-space: normal;">
           Aguardando Dispatch
         </button>`;
     }
@@ -4475,8 +4472,8 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
         <td style="padding: 8px;">${item.operador}</td>
         <td style="padding: 8px; word-break: break-word;">${item.transp}</td>
         <td style="padding: 8px; white-space: nowrap; font-size: 12px;">${item.dtOperador}</td>
-        <td style="padding: 8px; white-space: nowrap; font-size: 12px;">${badgeDispatch}</td>
-        <td style="padding: 8px; text-align: center;">${botaoTokenHtml}</td>
+        <td style="padding: 8px 10px 8px 8px; white-space: nowrap; font-size: 12px;">${badgeDispatch}</td>
+        <td style="padding: 8px 6px; text-align: center;">${botaoTokenHtml}</td>
       </tr>
     `;
   });
@@ -4489,6 +4486,7 @@ function renderizarTabelaDispatchReport(lista, termoBusca = "") {
   `;
   corpoEl.innerHTML = htmlTabela;
 }
+
 
 function liberarTokenDispatchOL(romaneio, btnEl) {
   if (!romaneio || !btnEl) return;
@@ -5430,10 +5428,12 @@ function buscarRomaneioRetroativoDispatch() {
       </div>
     </div>
 
-    <!-- Rodapé -->
-    <div style="padding: 12px 20px; background: #f8f9fa; border-top: 1px solid #e9ecef; text-align: right;">
-      <button type="button" onclick="fecharModalDispatchReport()" style="background: #8A05BE; color: #fff; border: none; padding: 8px 20px; border-radius: 6px; font-weight: bold; cursor: pointer;">Fechar</button>
-    </div>
+     <!-- Rodapé com botão Fechar protegido contra sobreposição -->
+     <div style="position: relative; z-index: 10; background: #fff; padding-top: 12px; margin-top: 10px; border-top: 1px solid #eee;">
+       <button type="button" onclick="fecharModalDispatchReport()" style="width: 100%; background: #8A05BE; color: #fff; border: none; border-radius: 6px; padding: 11px; font-weight: bold; font-size: 14px; cursor: pointer; margin: 0;">
+         Fechar
+       </button>
+     </div>
 
   </div>
 </div>
